@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Learning Website - Bahasa Inggris Wajib (Unit 1 &amp; Unit 2)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --primary-soft: #eff6ff;
+      --accent: #0d9488;
+      --accent-soft: #f0fdfa;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .brand span {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-alt);
+      color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.25rem;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.65rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero p {
+      max-width: 720px;
+      color: #e2e8f0;
+      font-size: 1.05rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .student-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.25rem;
+    }
+
+    .meta-item small {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #cbd5e1;
+    }
+
+    .meta-item strong {
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .section-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Typography */
+    .unit-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .unit-header.unit-2 {
+      border-left-color: var(--accent);
+    }
+
+    .unit-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary-light);
+      letter-spacing: 0.05em;
+    }
+
+    .unit-header.unit-2 .unit-tag {
+      color: var(--accent);
+    }
+
+    .unit-header h2 {
+      font-size: 1.6rem;
+      margin: 0.25rem 0 0.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--surface-alt);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .unit-2-theme h3 {
+      color: #0f766e;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .sub-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+    }
+
+    .sub-card h4 {
+      font-size: 1.02rem;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .sub-card p, .sub-card li {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .sub-card ul {
+      padding-left: 1.15rem;
+      margin-top: 0.4rem;
+    }
+
+    /* Grammar Tables & Boxes */
+    .grammar-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+      background: #fcfdff;
+    }
+
+    .grammar-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .grammar-title h4 {
+      font-size: 1.08rem;
+      color: var(--primary);
+    }
+
+    .unit-2-theme .grammar-title h4 {
+      color: #0f766e;
+    }
+
+    .time-marker {
+      font-size: 0.8rem;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .unit-2-theme .time-marker {
+      background: var(--accent-soft);
+      color: #0f766e;
+    }
+
+    .formula-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.5rem;
+      background: var(--surface-alt);
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      margin: 0.65rem 0;
+    }
+
+    .formula-box div strong {
+      color: var(--primary);
+    }
+
+    .examples-list {
+      padding-left: 1.25rem;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .examples-list li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* Vocabulary Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    .vocab-word {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .unit-2-theme .vocab-word {
+      color: #0f766e;
+    }
+
+    /* Interactive Quiz */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .quiz-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+      background: #ffffff;
+      transition: border-color 0.2s;
+    }
+
+    .quiz-card.correct {
+      border-color: var(--success);
+      background: #f0fdf4;
+    }
+
+    .quiz-card.incorrect {
+      border-color: var(--danger);
+      background: #fef2f2;
+    }
+
+    .q-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .q-text {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      background: var(--surface);
+      font-size: 0.94rem;
+      transition: background 0.15s;
+    }
+
+    .option-label:hover {
+      background: var(--surface-alt);
+    }
+
+    .feedback {
+      margin-top: 0.65rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .quiz-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+
+    .btn {
+      padding: 0.7rem 1.35rem;
+      border-radius: 9px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .score-banner {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 1.2rem;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+    }
+
+    .score-banner h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Overview Cards on Home */
+    .home-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .home-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .home-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    .home-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand" onclick="switchTab('home'); return false;">
+        <span>EN-11</span> Interactive Study Guide
+      </a>
+      <nav aria-label="Main Navigation">
+        <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">Home</button>
+        <button class="nav-btn" data-tab="unit1" onclick="switchTab('unit1')">Unit 1: Inspiration &amp; Habits</button>
+        <button class="nav-btn" data-tab="unit2" onclick="switchTab('unit2')">Unit 2: Survival &amp; Danger</button>
+        <button class="nav-btn" data-tab="quiz" onclick="switchTab('quiz')">Practice Quiz (10 Qs)</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="badge">Project Task: Interactive Learning Website</span>
+      <h1>Bahasa Inggris Wajib — Textbook Study Guide (Unit 1 &amp; Unit 2)</h1>
+      <p>
+        An interactive digital study guide summarizing reading texts, grammar formulas, key vocabulary, and self-check practice questions from Unit 1 and Unit 2.
+      </p>
+      <div class="student-meta">
+        <div class="meta-item">
+          <small>Student Name</small>
+          <strong>Kimi Faro Amri</strong>
+        </div>
+        <div class="meta-item">
+          <small>Class</small>
+          <strong>Kelas 11</strong>
+        </div>
+        <div class="meta-item">
+          <small>Subject</small>
+          <strong>Bahasa Inggris Wajib</strong>
+        </div>
+        <div class="meta-item">
+          <small>Covered Modules</small>
+          <strong>Unit 1 (1A–1B) &amp; Unit 2 (2A–2B)</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- HOME TAB -->
+    <section id="tab-home" class="section-panel active">
+      <div class="card">
+        <h3>Welcome to Your Digital Study Hub</h3>
+        <p style="color: var(--text-muted);">
+          Use the navigation tabs above or the quick-access cards below to explore verified textbook summaries, sentence structures, essential vocabulary lists, and an interactive JavaScript quiz with instant scoring.
+        </p>
+      </div>
+
+      <div class="home-cards">
+        <div class="home-card">
+          <div>
+            <span class="unit-tag">Unit 1 (Pages 8–11)</span>
+            <h3>Inspiring Figures &amp; Building Habits</h3>
+            <p>
+              Explore stories of trailblazing women (Swietenia Puspa Lestari, Joan Ganz Cooney, Susmita Mohanty, Jocelyn Bell-Burnell), the 30-Day Challenge, 6 core tenses, and character adjectives.
+            </p>
+          </div>
+          <button class="btn btn-primary" onclick="switchTab('unit1')">Open Unit 1 Material →</button>
+        </div>
+
+        <div class="home-card">
+          <div>
+            <span class="unit-tag" style="color: var(--accent);">Unit 2 (Pages 20–24)</span>
+            <h3 style="color: #0f766e;">Dangerous Situations &amp; Survival</h3>
+            <p>
+              Learn from real survival accounts (Robert Hewitt, Tham Luang Cave, Mauro Prosperi) and wildlife safety tips, alongside Narrative Tenses, Future Time Clauses, Conditionals, and expressions with <em>get</em>.
+            </p>
+          </div>
+          <button class="btn btn-primary" style="background: var(--accent);" onclick="switchTab('unit2')">Open Unit 2 Material →</button>
+        </div>
+
+        <div class="home-card">
+          <div>
+            <span class="unit-tag">Self-Assessment</span>
+            <h3>Interactive Practice Quiz</h3>
+            <p>
+              Test your understanding with 10 multiple-choice questions (5 from Unit 1 and 5 from Unit 2) featuring instant answer feedback and automatic score calculation.
+            </p>
+          </div>
+          <button class="btn btn-secondary" onclick="switchTab('quiz')">Start Practice Quiz →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIT 1 TAB -->
+    <section id="tab-unit1" class="section-panel">
+      <div class="unit-header">
+        <span class="unit-tag">Textbook Unit 1 • Pages 8–11</span>
+        <h2>Unit 1: Inspiring Women &amp; Overcoming Challenges</h2>
+        <p style="color: var(--text-muted);">
+          <strong>Topic &amp; Theme Overview:</strong> Unit 1A (<em>She Is An Inspiring Woman</em>) highlights remarkable female pioneers in environmental conservation, educational television, space entrepreneurship, and astrophysics. Unit 1B (<em>Are You Finding It Difficult?</em>) focuses on personal growth, forming new habits through the 30-Day Challenge, and discussing effort and success.
+        </p>
+      </div>
+
+      <!-- Reading & Listening Highlights -->
+      <div class="card">
+        <h3>1. Reading &amp; Listening Highlights (Unit 1A &amp; 1B)</h3>
+        <div class="grid-3">
+          <div class="sub-card">
+            <h4>Protector of the Sea</h4>
+            <p><strong>Swietenia Puspa Lestari</strong>, a diver and environmental activist from Pulau Pramuka (Kepulauan Seribu), studied environmental engineering and co-founded <em>Divers Clean Action (DCA)</em> to clean marine plastic waste, collect data, and educate coastal communities.</p>
+          </div>
+          <div class="sub-card">
+            <h4>Reinventing Children's TV</h4>
+            <p><strong>Joan Ganz Cooney</strong> created the educational children's show <em>Sesame Street</em> in 1969. After initial rejections, she founded the Children's Television Workshop, became one of the first female TV executives in the US, and advanced children's digital literacy.</p>
+          </div>
+          <div class="sub-card">
+            <h4>Space Entrepreneur</h4>
+            <p><strong>Susmita Mohanty</strong>, an Indian spaceship designer and entrepreneur, founded three space companies across three continents (<em>EARTH2ORBIT, LIQUIFER, MOONFRONT</em>) and uses satellite data as a climate activist.</p>
+          </div>
+          <div class="sub-card">
+            <h4>Astrophysics Pioneer (Listening)</h4>
+            <p><strong>Jocelyn Bell-Burnell</strong> discovered a new type of star (pulsars) as an astrophysicist, persevering despite facing gender barriers and limited recognition during her era.</p>
+          </div>
+          <div class="sub-card">
+            <h4>The 30-Day Challenge (Unit 1B)</h4>
+            <p>Based on Alison's podcast/seminar, the human brain takes roughly <strong>30 days</strong> to adapt to a new habit. Consistent daily practice helps break bad habits or build new hobbies (cycling, painting, writing poetry, hiking).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grammar Focus Unit 1 -->
+      <div class="card">
+        <h3>2. Grammar Focus: Review of 6 Core Tenses &amp; Question Forms</h3>
+
+        <div class="grammar-item">
+          <div class="grammar-title">
+            <h4>A. Present Simple (General Truths &amp; Facts)</h4>
+            <span class="time-marker">Markers: always, usually, every day, generally</span>
+          </div>
+          <p style="font-size: 0.92rem; color: var(--text-muted);">Used for facts, habits, and things that are generally true.</p>
+          <div class="formula-box">
+            <div><strong>(+)</strong> S + V1 (-s/-es) + O</div>
+            <div><strong>(-)</strong> S + do/does + not + V1</div>
+            <div><strong>(?)</strong> Do/Does + S + V1?</div>
+          </div>
+          <ul class="examples-list">
+            <li>(+) Divers Clean Action <strong>collects</strong> marine debris data across Indonesian islands.</li>
+            <li>(-) Many people <strong>do not continue</strong> new hobbies when the first week feels hard.</li>
+            <li>(?) <strong>Does</strong> the human brain <strong>need</strong> thirty days to form a new habit?</li>
+          </ul>
+        </div>
+
+        <div class="grammar-item">
+          <div class="grammar-title">
+            <h4>B. Present Continuous (Temporary Actions in Progress Now)</h4>
+            <span class="time-marker">Markers: now, right now, at the moment, currently</span>
+          </div>
+          <p style="font-size: 0.92rem; color: var(--text-muted);">Used for temporary events or actions happening at the moment of speaking.</p>
+          <div class="formula-box">
+            <div><strong>(+)</strong> S + am/is/are + V-ing</div>
+            <div><strong>(-)</strong> S + am/is/are + not + V-ing</div>
+            <div><strong>(?)</strong> Am/Is/Are + S + V-ing?</div>
+          </div>
+          <ul class="examples-list">
+            <li>(+) I <strong>am practicing</strong> cycling every morning for my 30-day challenge.</li>
+            <li>(-) She <strong>is not giving up</strong> on her science project despite the setbacks.</li>
+            <li>(?) <strong>Are</strong> you <strong>finding</strong> it difficult to wake up early this week?</li>
+          </ul>
+        </div>
+
+        <div class="grammar-item">
+          <div class="grammar-title">
+            <h4>C. Past Simple (Completed Actions at Specific Past Times)</h4>
+            <span class="time-marker">Markers: yesterday, in 1969, last year, ago</span>
+          </div>
+          <p style="font-size: 0.92rem; color: var(--text-muted);">Used for finished events that happened at a definite time in the past.</p>
+          <div class="formula-box">
+            <div><strong>(+)</strong> S + V2 + O</div>
+            <div><strong>(-)</strong> S + did + not + V1</div>
+            <div><strong>(?)</strong> Did + S + V1?</div>
+          </div>
+          <ul class="examples-list">
+            <li>(+) Joan Ganz Cooney <strong>launched</strong> <em>Sesame Street</em> in 1969.</li>
+            <li>(-) Television networks <strong>did not accept</strong> her educational show idea at first.</li>
+            <li>(?) <strong>Did</strong> Susmita Mohanty <strong>found</strong> three space companies on different continents?</li>
+          </ul>
+        </div>
+
+        <div class="grammar-item">
+          <div class="grammar-title">
+            <h4>D. Past Continuous (Ongoing Past Action Interrupted by Another)</h4>
+            <span class="time-marker">Markers: while, when, as, at 8 p.m. yesterday</span>
+          </div>
+          <p style="font-size: 0.92rem; color: var(--text-muted);">Used for an activity in progress in the past when another action occurred.</p>
+          <div class="formula-box">
+            <div><strong>(+)</strong> S + was/were + V-ing</div>
+            <div><strong>(-)</strong> S + was/were + not + V-ing</div>
+            <div><strong>(?)</strong> Was/Were + S + V-ing?</div>
+          </div>
+          <ul class="examples-list">
+            <li>(+) Swietenia <strong>was diving</strong> near Pulau Pramuka when she noticed plastic waste underwater.</li>
+            <li>(-) The researchers <strong>were not expecting</strong> to discover a pulsar during their routine scan.</li>
+            <li>(?) <strong>Were</strong> you <strong>writing</strong> poetry while your friends were hiking?</li>
+          </ul>
+        </div>
+
+        <div class="grammar-item">
+          <div class="grammar-title">
+            <h4>E. Present Perfect (Started in the Past &amp; Continues to Present)</h4>
+            <span class="time-marker">Markers: since, for, already, yet, so far</span>
+          </div>
+          <p style="font-size: 0.92rem; color: var(--text-muted);">Used for states or actions that began in the past and remain true or relevant now.</p>
+          <div class="formula-box">
+            <div><strong>(+)</strong> S + have/has + V3</div>
+            <div><strong>(-)</strong> S + have/has + not + V3</div>
+            <div><strong>(?)</strong> Have/Has + S + V3?</div>
+          </div>
+          <ul class="examples-list">
+            <li>(+) Divers Clean Action <strong>has educated</strong> thousands of coastal residents since its founding.</li>
+            <li>(-) He <strong>has not missed</strong> a single day of his 30-day painting challenge yet.</li>
+            <li>(?) <strong>Have</strong> you ever <strong>tried</strong> learning a new skill for thirty consecutive days?</li>
+          </ul>
+        </div>
+
+        <div class="grammar-item">
+          <div class="grammar-title">
+            <h4>F. Past Perfect (Past Event Before Another Past Event)</h4>
+            <span class="time-marker">Markers: before, after, by the time, already</span>
+          </div>
+          <p style="font-size: 0.92rem; color: var(--text-muted);">Used to show which of two past actions happened earlier.</p>
+          <div class="formula-box">
+            <div><strong>(+)</strong> S + had + V3</div>
+            <div><strong>(-)</strong> S + had + not + V3</div>
+            <div><strong>(?)</strong> Had + S + V3?</div>
+          </div>
+          <ul class="examples-list">
+            <li>(+) By the time she started her foundation, Swietenia <strong>had already studied</strong> environmental engineering.</li>
+            <li>(-) Cooney <strong>had not worked</strong> as a commercial TV executive before she founded her own workshop.</li>
+            <li>(?) <strong>Had</strong> Jocelyn Bell-Burnell <strong>analyzed</strong> the radio signals before she announced her discovery?</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Key Vocabulary Unit 1 -->
+      <div class="card">
+        <h3>3. Key Vocabulary (Unit 1A &amp; 1B — 12 Essential Items)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Word / Phrase</th>
+                <th>Indonesian Meaning</th>
+                <th>Context Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="vocab-word">Respected</td>
+                <td>Dihormati / disegani</td>
+                <td>Jocelyn Bell-Burnell is a widely <strong>respected</strong> astrophysicist around the world.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Inspiring</td>
+                <td>Menginspirasi</td>
+                <td>Swietenia's dedication to ocean conservation is truly <strong>inspiring</strong> for young people.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Determined</td>
+                <td>Bertekad kuat</td>
+                <td>She remained <strong>determined</strong> to produce educational TV despite early rejections.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Stubborn</td>
+                <td>Keras kepala / teguh pendirian</td>
+                <td>Being a little <strong>stubborn</strong> helped her refuse to quit when critics doubted her vision.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Motivated</td>
+                <td>Termotivasi</td>
+                <td>Tracking daily progress keeps learners <strong>motivated</strong> during a 30-day challenge.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Entrepreneur</td>
+                <td>Pengusaha / wirausahawan</td>
+                <td>Susmita Mohanty is a pioneering space <strong>entrepreneur</strong> who built companies on three continents.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Activist</td>
+                <td>Aktivis</td>
+                <td>As a climate <strong>activist</strong>, she uses satellite data to monitor environmental changes.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Literacy</td>
+                <td>Literasi / melek huruf &amp; digital</td>
+                <td>The Joan Ganz Cooney Center promotes children's digital <strong>literacy</strong>.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Consistently</td>
+                <td>Secara konsisten</td>
+                <td>Practicing a skill <strong>consistently</strong> for a month helps rewire your daily routine.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Adapt</td>
+                <td>Beradaptasi / menyesuaikan diri</td>
+                <td>It takes around thirty days for the brain to <strong>adapt</strong> to a brand-new habit.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Give up</td>
+                <td>Menyerah</td>
+                <td>Many beginners <strong>give up</strong> too early because the initial learning curve feels steep.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Succeed</td>
+                <td>Berhasil / sukses</td>
+                <td>If you break a big goal into small daily tasks, you are much more likely to <strong>succeed</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIT 2 TAB -->
+    <section id="tab-unit2" class="section-panel unit-2-theme">
+      <div class="unit-header unit-2">
+        <span class="unit-tag">Textbook Unit 2 • Pages 20–24</span>
+        <h2>Unit 2: Dangerous Situations &amp; Survival Advice</h2>
+        <p style="color: var(--text-muted);">
+          <strong>Topic &amp; Theme Overview:</strong> Unit 2A (<em>It Was Getting Late and I Was Lost</em>) explores real-life survival stories at sea, in caves, and in the desert using narrative tenses and expressions with <em>get</em>. Unit 2B (<em>If It Runs Towards You, Don't Run Away</em>) teaches practical safety advice during wild animal encounters using future time clauses and conditional sentences.
+        </p>
+      </div>
+
+      <!-- Reading & Listening Highlights Unit 2 -->
+      <div class="card">
+        <h3>1. Reading &amp; Listening Highlights (Unit 2A &amp; 2B)</h3>
+        <div class="grid-3">
+          <div class="sub-card">
+            <h4>Lost at Sea (Robert Hewitt)</h4>
+            <p>A diver off the coast of New Zealand was swept out to sea by a strong current. He survived for <strong>four days and three nights</strong> by keeping active, taking short naps, collecting rainwater in his diving mask, and staying positive until two friends spotted him from a boat.</p>
+          </div>
+          <div class="sub-card">
+            <h4>Trapped in Tham Luang Cave</h4>
+            <p>In <strong>June 2018</strong>, twelve young football players and their coach became trapped inside a flooded cave in Thailand for <strong>17 days</strong> before an international rescue diving team safely brought them out.</p>
+          </div>
+          <div class="sub-card">
+            <h4>Lost in the Sahara</h4>
+            <p>Runner <strong>Mauro Prosperi</strong> got lost for <strong>ten days</strong> during a desert marathon across the Sahara, surviving on desert insects and plants until nomadic people found him and took him to a hospital.</p>
+          </div>
+          <div class="sub-card">
+            <h4>Surviving an Animal Attack (2B)</h4>
+            <ul>
+              <li><strong>Be Aware:</strong> Animals usually attack only when threatened, cornered, hungry, or protecting young.</li>
+              <li><strong>Be Prepared:</strong> Carry a walking stick, knife, or pepper spray in the wild.</li>
+              <li><strong>Know Your Enemy:</strong> Make yourself look bigger, make loud noises, and target weak spots (nose, eyes, throat) if forced to fight.</li>
+              <li><strong>What Next?:</strong> Never assume you can outrun wild predators; stand firm and never give up if you must defend yourself.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grammar Focus Unit 2 -->
+      <div class="card">
+        <h3>2. Grammar Focus: Narrative Tenses, Future Time Clauses &amp; Conditionals</h3>
+
+        <div class="grammar-item">
+          <div class="grammar-title">
+            <h4>A. Narrative Tenses (Past Simple, Past Continuous, Past Perfect, Past Perfect Continuous)</h4>
+            <span class="time-marker">Markers: when, while, before, after, for four days</span>
+          </div>
+          <p style="font-size: 0.92rem; color: var(--text-muted);">
+            <strong>Past Simple</strong> narrates main completed events; <strong>Past Continuous</strong> sets background scenes; <strong>Past Perfect</strong> shows an earlier completed event; <strong>Past Perfect Continuous</strong> emphasizes an ongoing action before a main past event.
+          </p>
+          <div class="formula-box">
+            <div><strong>Past Simple:</strong> S + V2</div>
+            <div><strong>Past Cont.:</strong> S + was/were + V-ing</div>
+            <div><strong>Past Perf. Cont.:</strong> S + had been + V-ing</div>
+          </div>
+          <ul class="examples-list">
+            <li>(+) Robert Hewitt <strong>was diving</strong> near the coast when a strong current <strong>swept</strong> him away.</li>
+            <li>(-) The rescue team <strong>had not reached</strong> the chamber yet because heavy rain <strong>had flooded</strong> the cave.</li>
+            <li>(?) How long <strong>had</strong> Mauro Prosperi <strong>been walking</strong> in the Sahara before nomads <strong>found</strong> him?</li>
+          </ul>
+        </div>
+
+        <div class="grammar-item">
+          <div class="grammar-title">
+            <h4>B. First Conditional &amp; Future Time Clauses (if, unless, as long as, provided)</h4>
+            <span class="time-marker">Rule: Use Present Simple in the condition/time clause!</span>
+          </div>
+          <p style="font-size: 0.92rem; color: var(--text-muted);">
+            Used to give warnings and survival advice for real future possibilities. Even when referring to the future, the clause after <em>if, unless, as long as,</em> or <em>provided</em> takes a <strong>present tense</strong>.
+          </p>
+          <div class="formula-box">
+            <div><strong>(+)</strong> If/Unless + S + V1, S + will/imperative</div>
+            <div><strong>(-)</strong> If + S + do/does not + V1, S + will not + V1</div>
+            <div><strong>(?)</strong> What will + S + do if + S + V1?</div>
+          </div>
+          <ul class="examples-list">
+            <li>(+) <strong>If</strong> a wild predator <strong>runs</strong> towards you, <strong>do not run</strong> away.</li>
+            <li>(-) Most wild animals <strong>will not attack</strong> you <strong>unless</strong> they <strong>feel</strong> threatened or cornered.</li>
+            <li>(?) What <strong>will</strong> you <strong>do</strong> <strong>provided</strong> you <strong>carry</strong> pepper spray during a jungle hike?</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Key Vocabulary Unit 2 -->
+      <div class="card">
+        <h3>3. Key Vocabulary: Expressions with <em>Get</em> &amp; Survival Terms (12 Items)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Word / Expression</th>
+                <th>Indonesian Meaning</th>
+                <th>Context Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="vocab-word">Get swept away</td>
+                <td>Terseret (arus/ombak)</td>
+                <td>Swimmers can quickly <strong>get swept away</strong> if they ignore rip current warnings.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Get into trouble</td>
+                <td>Mendapat masalah / dalam bahaya</td>
+                <td>Hikers often <strong>get into trouble</strong> when they leave the marked trail at dusk.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Get away</td>
+                <td>Melarikan diri / lolos</td>
+                <td>Trying to <strong>get away</strong> by running can trigger a predator's chase instinct.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Get hold of</td>
+                <td>Mendapatkan / memegang erat</td>
+                <td>He managed to <strong>get hold of</strong> a floating buoy while waiting for rescue.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Get someone's attention</td>
+                <td>Menarik perhatian seseorang</td>
+                <td>Robert waved his bright diving gear to <strong>get the boat crew's attention</strong>.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Get over</td>
+                <td>Pulih dari / mengatasi</td>
+                <td>It took weeks for the survivors to <strong>get over</strong> their exhaustion after the rescue.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Get the feeling</td>
+                <td>Merasa / punya firasat</td>
+                <td>As fog covered the mountain path, I <strong>got the feeling</strong> that we were lost.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Get (not) anywhere</td>
+                <td>Tidak membuahkan hasil / tidak maju</td>
+                <td>Panicking in an emergency will <strong>not get you anywhere</strong>; stay calm instead.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Get (understand)</td>
+                <td>Mengerti / memahami</td>
+                <td>Once you <strong>get</strong> how wild animals behave, you can avoid provoking them.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Cornered</td>
+                <td>Terpojok</td>
+                <td>Even a small animal will defend itself aggressively if it feels <strong>cornered</strong>.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Current</td>
+                <td>Arus air</td>
+                <td>A powerful ocean <strong>current</strong> carried the diver miles away from the shore.</td>
+              </tr>
+              <tr>
+                <td class="vocab-word">Vulnerable / Weak spot</td>
+                <td>Titik lemah / rentan</td>
+                <td>Aiming for an attacker's <strong>weak spots</strong>, such as the nose or eyes, is a last resort.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ TAB -->
+    <section id="tab-quiz" class="section-panel">
+      <div class="card">
+        <div class="quiz-header">
+          <div>
+            <h3 style="border: none; margin: 0; padding: 0;">Interactive Practice Quiz (Unit 1 &amp; Unit 2)</h3>
+            <p style="color: var(--text-muted); font-size: 0.93rem;">
+              Answer all 10 multiple-choice questions (5 from Unit 1 and 5 from Unit 2), then click <strong>Check Answers &amp; Score</strong>.
+            </p>
+          </div>
+          <span class="badge" style="background: var(--primary-soft); color: var(--primary); border-color: #bfdbfe; margin: 0;">
+            10 Questions Total
+          </span>
+        </div>
+
+        <form id="quiz-form">
+          <div id="quiz-container"></div>
+
+          <div class="quiz-actions">
+            <button type="button" class="btn btn-primary" onclick="gradeQuiz()">Check Answers &amp; Score</button>
+            <button type="button" class="btn btn-secondary" onclick="resetQuiz()">Reset Quiz</button>
+          </div>
+        </form>
+
+        <div id="score-banner" class="score-banner" role="status" aria-live="polite">
+          <h4 id="score-title">Your Score: 0 / 10 (0%)</h4>
+          <p id="score-message">Review the highlighted explanations above to strengthen your understanding.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Bahasa Inggris Wajib — Kelas 11</strong> • Created by <strong>Kimi Faro Amri</strong> • Hosted via GitHub Pages</p>
+  </footer>
+
+  <script>
+    const quizQuestions = [
+      // Unit 1 Questions (1-5)
+      {
+        unit: "Unit 1 • Reading & Vocabulary",
+        question: "1. What organization did Swietenia Puspa Lestari co-found to clean marine plastic waste and educate coastal communities?",
+        options: [
+          "Children's Television Workshop",
+          "Divers Clean Action (DCA)",
+          "EARTH2ORBIT Foundation",
+          "Tham Luang Rescue Team"
+        ],
+        answer: 1,
+        explanation: "Swietenia Puspa Lestari co-founded Divers Clean Action (DCA) in Pulau Pramuka, Kepulauan Seribu."
+      },
+      {
+        unit: "Unit 1 • Unit 1B Concept",
+        question: "2. According to Alison's seminar on the 30-Day Challenge, approximately how long does the human brain need to adapt to a new habit?",
+        options: [
+          "7 days",
+          "14 days",
+          "30 days",
+          "90 days"
+        ],
+        answer: 2,
+        explanation: "The brain requires roughly 30 days of consistent practice to adapt to a new habit or hobby."
+      },
+      {
+        unit: "Unit 1 • Grammar (Review of Tenses)",
+        question: "3. Complete the sentence: 'Swietenia _____ near Pulau Pramuka when she saw piles of plastic waste on the seabed.'",
+        options: [
+          "was diving",
+          "dives",
+          "has dived",
+          "had dived"
+        ],
+        answer: 0,
+        explanation: "Past Continuous ('was diving') describes an ongoing past activity interrupted by another past event ('saw')."
+      },
+      {
+        unit: "Unit 1 • Grammar (Review of Tenses)",
+        question: "4. Which tense is used for a state or action that started in the past and still continues up to the present?",
+        options: [
+          "Past Simple",
+          "Past Continuous",
+          "Present Perfect",
+          "Past Perfect"
+        ],
+        answer: 2,
+        explanation: "Present Perfect (have/has + V3) connects a past starting point to the present moment."
+      },
+      {
+        unit: "Unit 1 • Character Adjectives",
+        question: "5. Which adjective best describes someone who refuses to give up on an important goal even when facing obstacles?",
+        options: [
+          "Cornered",
+          "Determined",
+          "Vulnerable",
+          "Temporary"
+        ],
+        answer: 1,
+        explanation: "'Determined' means having a strong resolve to achieve something despite difficulties."
+      },
+      // Unit 2 Questions (6-10)
+      {
+        unit: "Unit 2 • Reading (Lost at Sea)",
+        question: "6. How did diver Robert Hewitt survive for four days and three nights after being swept out to sea?",
+        options: [
+          "He swam nonstop back to the harbor in two hours.",
+          "He stayed active, took short naps, and collected rainwater in his diving mask.",
+          "He found an uninhabited island with fresh coconuts.",
+          "He used a satellite phone inside his wetsuit."
+        ],
+        answer: 1,
+        explanation: "Robert Hewitt survived by keeping active, taking brief naps, collecting rainwater in his diving mask, and staying positive."
+      },
+      {
+        unit: "Unit 2 • Vocabulary (Expressions with get)",
+        question: "7. Which expression with 'get' means 'to be carried away by strong water or waves'?",
+        options: [
+          "get over",
+          "get hold of",
+          "get swept away",
+          "get the feeling"
+        ],
+        answer: 2,
+        explanation: "'Get swept away' means to be forcefully carried off by a current, wave, or flood."
+      },
+      {
+        unit: "Unit 2 • Grammar (Narrative Tenses)",
+        question: "8. Complete the narrative sentence: 'Mauro Prosperi _____ in the Sahara Desert for ten days before nomadic people rescued him.'",
+        options: [
+          "walks",
+          "is walking",
+          "had been walking",
+          "will walk"
+        ],
+        answer: 2,
+        explanation: "Past Perfect Continuous ('had been walking') emphasizes an ongoing action that lasted up until another past event ('rescued')."
+      },
+      {
+        unit: "Unit 2 • Grammar (Conditionals)",
+        question: "9. Choose the correct verb form: 'Most wild animals will not attack you unless they _____ threatened or cornered.'",
+        options: [
+          "feel",
+          "will feel",
+          "felt",
+          "had felt"
+        ],
+        answer: 0,
+        explanation: "In future time clauses and first conditionals, use the Present Simple ('feel') after 'unless' or 'if'."
+      },
+      {
+        unit: "Unit 2 • Reading (Animal Safety)",
+        question: "10. According to 'How to Survive... an Animal Attack', what should you do if a dangerous predator runs towards you?",
+        options: [
+          "Turn around and sprint as fast as possible.",
+          "Do not run away; stay calm, make yourself look bigger, and make loud noises.",
+          "Climb a small bush immediately.",
+          "Close your eyes and stay completely silent."
+        ],
+        answer: 1,
+        explanation: "Many predators are faster than humans and chase fleeing prey; standing your ground, looking bigger, and making noise helps deter an attack."
+      }
+    ];
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.section-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      const target = document.getElementById('tab-' + tabId);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = quizQuestions.map((item, idx) => `
+        <div class="quiz-card" id="q-card-${idx}">
+          <div class="q-meta">${item.unit}</div>
+          <div class="q-text">${item.question}</div>
+          <div class="options-grid">
+            ${item.options.map((opt, optIdx) => `
+              <label class="option-label">
+                <input type="radio" name="q${idx}" value="${optIdx}" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="feedback" id="feedback-${idx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      let unanswered = 0;
+
+      quizQuestions.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+        const card = document.getElementById(`q-card-${idx}`);
+        const feedback = document.getElementById(`feedback-${idx}`);
+
+        card.classList.remove('correct', 'incorrect');
+        feedback.style.display = 'block';
+
+        if (!selected) {
+          unanswered++;
+          card.classList.add('incorrect');
+          feedback.style.color = 'var(--danger)';
+          feedback.textContent = `Not answered. Correct answer: ${item.options[item.answer]} — ${item.explanation}`;
+          return;
+        }
+
+        const userAns = parseInt(selected.value, 10);
+        if (userAns === item.answer) {
+          score++;
+          card.classList.add('correct');
+          feedback.style.color = 'var(--success)';
+          feedback.textContent = `✓ Correct! ${item.explanation}`;
+        } else {
+          card.classList.add('incorrect');
+          feedback.style.color = 'var(--danger)';
+          feedback.textContent = `✗ Incorrect. Correct answer: ${item.options[item.answer]} — ${item.explanation}`;
+        }
+      });
+
+      const percentage = Math.round((score / quizQuestions.length) * 100);
+      const banner = document.getElementById('score-banner');
+      const title = document.getElementById('score-title');
+      const msg = document.getElementById('score-message');
+
+      banner.style.display = 'block';
+      title.textContent = `Your Score: ${score} / ${quizQuestions.length} (${percentage}%)`;
+
+      if (unanswered > 0) {
+        msg.textContent = `You left ${unanswered} question(s) unanswered. Review the feedback above and try again!`;
+      } else if (score >= 8) {
+        msg.textContent = "Excellent work! You have mastered the core concepts of Unit 1 and Unit 2.";
+      } else if (score >= 5) {
+        msg.textContent = "Good effort! Review the highlighted explanations to boost your score even higher.";
+      } else {
+        msg.textContent = "Keep practicing! Re-read the Unit 1 and Unit 2 grammar and vocabulary sections, then retake the quiz.";
+      }
+
+      banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function resetQuiz() {
+      document.getElementById('quiz-form').reset();
+      document.getElementById('score-banner').style.display = 'none';
+      quizQuestions.forEach((_, idx) => {
+        const card = document.getElementById(`q-card-${idx}`);
+        const feedback = document.getElementById(`feedback-${idx}`);
+        card.classList.remove('correct', 'incorrect');
+        feedback.style.display = 'none';
+        feedback.textContent = '';
+      });
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
